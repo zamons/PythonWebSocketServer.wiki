@@ -68,8 +68,29 @@ For the most part, the method names give a clear indication of what each of them
 
 |Dictionary | Description|
 |:----------|:-----------|
-|frameDict{} | A dictionary of IoTVisual objects, one for each IoTD. The IoTVisual class handles the graphical representation of each microcontroller’s data in the gui.|
-|clientDict{} | A dictionary of MbedData objects, one for each IoTD, or microcontroller. The MbedData class handles all of the data coming from the microcontroller.|
-|lastSaveDict{} | A dictionary of integers, one for each IoTD, or microcontroller. This integer represents the last index of the MbedData that has been saved to disk.|
-|lastSaveDate{} | A dictionary of date, one for each IoTD, or microcontroller. This date represents the last date which was saved to disk. The data saved to disk is separated by date and this variable ensures that only data form the same day is saved in the same file.|
+|`frameDict{}` | A dictionary of IoTVisual objects, one for each IoTD. The IoTVisual class handles the graphical representation of each microcontroller’s data in the gui.|
+|`clientDict{}` | A dictionary of MbedData objects, one for each IoTD, or microcontroller. The MbedData class handles all of the data coming from the microcontroller.|
+|`lastSaveDict{}` | A dictionary of integers, one for each IoTD, or microcontroller. This integer represents the last index of the MbedData that has been saved to disk.|
+|`lastSaveDate{}` | A dictionary of date, one for each IoTD, or microcontroller. This date represents the last date which was saved to disk. The data saved to disk is separated by date and this variable ensures that only data form the same day is saved in the same file.|
+
+If you want to modify the data that is being send or received by the server from each microcontroller, take a closer look at the append_data method of Line 93, and the save_data_to_disk method of Line 126. A quick way to add more variables however is to simply add their indices, and change the value of MAXVALUES at the start of mbedWSClient.py:
+
+	62	SENDCOUNTERIDX = 1
+	63	TEMPIDX = 2
+	64	MAXVALUES = 3
+
+Recall that the microcontrollers for this example are sending data in the form of:
+
+    IoT_ID, SendCounter, TempSensor
+
+Therefore if you want to add a third piece of data to send, the microcontrollers could send:
+
+    IoT_ID, SendCounter, TempSensor, Gain
+
+and you would just have to modify mbedWSClient.py to:
+
+	62	SENDCOUNTERIDX = 1
+	63	TEMPIDX = 2
+	64	GAINIDX = 3
+	65	MAXVALUES = 4
 

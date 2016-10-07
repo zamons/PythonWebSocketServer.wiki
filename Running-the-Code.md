@@ -8,3 +8,4 @@ If python.exe is NOT in your PATH variable, then just put the full path to pytho
 Press the ‘Start’ button to start the WebSocket server. The microcontrollers will start to connect to the server and stream data. The GUI will expand to start displaying the data as it comes in. An example of a server with five microcontrollers connected is shown in Figure 2, below:
 [[https://github.com/zamons/PythonWebSocketServer/blob/master/FiveConnections.png | Figure 2 – Python WebSocket Server GUI with 5 IoT Devices connected.]]
 
+Next: [Server Controls](https://github.com/zamons/PythonWebSocketServer/wiki/Server-Controls)...

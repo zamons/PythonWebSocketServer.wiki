@@ -9,3 +9,5 @@ There is not too much to the server, but here is a summary of what everything do
 |‘Address’ combo box | Address of the microcontroller to send data to. When set to ‘All’, all known microcontrollers will receive the ‘Value’ for the selected ‘Variable’.|
 |‘Send Command to IoTD’ | Send the data to the microcontroller(s).|
 |‘IoT Monitor’ | Graphical display of the data coming from the microcontrollers|
+
+Next: [https://github.com/zamons/PythonWebSocketServer/wiki/Tour-of-the-Code](Tour of the Code)...
